@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inbox Zero Hero – Tin học 11 Bài 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--n9:#040b22;--n8:#081a47;--n6:#1b3f9a;--cy:#38e1ff;--pk:#ff5ca8;--yl:#ffd84a;--ok:#2ee59d;--no:#ff5c7a;--tx:#0c1f4f;--mu:#5a6f9f;--bd:#cfdcf7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);line-height:1.5;background-color:#eef4ff;background-image:radial-gradient(520px 380px at 100% 0,#9fe7ffaa,transparent),radial-gradient(460px 380px at 0 100%,#ffc2e0aa,transparent),linear-gradient(160deg,#f6faff,#e2ecff);background-attachment:fixed}
+.w{max-width:520px;margin:0 auto;padding:16px 16px 32px}
+.c{text-align:center;padding-top:6vh}
+.big{font-size:72px;line-height:1;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-4deg)}}
+h1{font-size:clamp(40px,13vw,64px);line-height:.98;margin:.3em 0;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#0b2a78,#2f6bff 55%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:.3em 0;font-size:28px;font-weight:900}
+.sub{color:var(--mu);margin:10px 0 18px}
+.pill,.chip{display:inline-block;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--bd);font-size:13px;font-weight:600;margin:3px;box-shadow:0 2px 8px #1b3f9a14}
+.btn{display:block;width:100%;margin-top:22px;border:0;border-radius:16px;padding:15px;font-family:inherit;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(135deg,#0b2a78,#2f6bff);box-shadow:0 8px 22px #1b3f9a55;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.hud{display:flex;justify-content:space-between;margin-bottom:6px}
+.hud .chip{margin:0;font-size:14px}
+.bar{height:8px;border-radius:9px;background:#d9e4fb;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pk));transition:width .4s}
+.card{position:relative;margin-top:18px;padding:20px 16px 16px;border-radius:22px;background:#fff;border:1px solid var(--bd);box-shadow:0 8px 24px #1b3f9a1f}
+.tag{position:absolute;top:-12px;left:14px;background:var(--yl);color:var(--n9);font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px}
+.hd{display:flex;gap:10px;align-items:center}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
+.w2{font-weight:800}
+.hd small{display:block;color:var(--mu);font-size:12px;word-break:break-all}
+.card h3{margin:12px 0 4px;font-size:18px;line-height:1.3}
+.card p{margin:0;color:#3a4d80;font-size:14.5px}
+.card .sit{margin-top:12px;font-size:16px;font-weight:600;color:var(--tx)}
+.q{font-weight:800;font-size:17px;margin:18px 2px 10px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:9px;padding:12px;border-radius:16px;border:1.5px solid var(--bd);background:#fff;box-shadow:0 2px 8px #1b3f9a12;color:var(--tx);font-family:inherit;font-size:15px;cursor:pointer;transition:.15s}
+.opt i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#e6eeff;color:var(--n6);font-style:normal;font-weight:800;font-size:13px}
+.opt:not(:disabled):active{transform:scale(.98);border-color:#2f6bff}
+.opt:disabled{opacity:.5}
+.opt.good{opacity:1;border-color:var(--ok);background:#dcfaee}
+.opt.good i{background:var(--ok);color:var(--n9)}
+.opt.bad{opacity:1;border-color:var(--no);background:#ffe3e9;animation:sk .4s}
+.opt.bad i{background:var(--no);color:var(--n9)}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:8px;padding:14px;border-radius:18px;background:#fff;border:1.5px solid;box-shadow:0 8px 24px #1b3f9a1f}
+.fb.ok{border-color:var(--ok)}
+.fb.no{border-color:var(--no)}
+.fb>b{font-size:16px}
+.fb p{margin:6px 0 0;font-size:14.5px;color:#2a3f73}
+.fb .btn{margin-top:14px}
+@keyframes pp{from{opacity:0;transform:translateY(10px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stats div{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px 4px;box-shadow:0 4px 14px #1b3f9a1a}
+.stats b{display:block;font-size:22px;color:var(--n6)}
+.stats small{color:var(--mu);font-size:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="w">
+<section id="home" class="scr">
+<div class="c">
+<div class="big">📬</div>
+<span class="pill">Tin học 11 · Bài 8</span>
+<h1>INBOX<br>ZERO HERO</h1>
+<p class="sub">Dọn sạch hộp thư, xử lý drama mạng xã hội. Mỗi lượt 20 tình huống ngẫu nhiên, thang điểm 100 – bạn được bao nhiêu?</p>
+<button class="btn" id="go">Chơi thôi! 🚀</button>
+</div>
+</section>
+<section id="game" class="scr" hidden>
+<div class="hud"><span class="chip">Câu <b id="n">1</b>/20</span><span class="chip">⭐ <b id="sc">0</b></span><span class="chip">🔥 <b id="st">0</b></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div id="play">
+<div class="card"><span class="tag" id="tag"></span><div id="card"></div></div>
+<p class="q" id="q"></p>
+<div id="opts"></div>
+<div class="fb" id="fb" hidden><b id="ft"></b><p id="fe"></p><button class="btn" id="next"></button></div>
+</div>
+</section>
+<section id="end" class="scr" hidden>
+<div class="c">
+<div class="big" id="re"></div>
+<h2 id="rt"></h2>
+<p class="sub" id="rs"></p>
+<div class="stats"><div><b id="e1"></b><small>Điểm</small></div><div><b id="e2"></b><small>Câu đúng</small></div><div><b id="e3"></b><small>Chuỗi đúng</small></div></div>
+<button class="btn" id="again">Chơi lại 🔁</button>
+</div>
+</section>
+</main>
+<script>
+// F: khóa:[nhóm,tên,mô tả,họ dễ nhầm]. Đáp án sai luôn lấy từ họ khác để tránh nhập nhằng.
+const F={
+sao:["m","Gắn sao ⭐","dùng để đánh dấu thư quan trọng, lọc lại nhanh bằng mục “Có gắn sao”","A"],
+chuadoc:["m","Đánh dấu chưa đọc","dùng để đưa thư đã mở về dạng in đậm, nhắc mình đọc lại sau","A"],
+dadoc:["m","Đánh dấu đã đọc","dùng để bỏ dấu thư mới mà không cần mở từng thư","A"],
+nhan:["m","Gắn nhãn (label)","dùng để xếp thư vào nhóm chủ đề có tên, có màu; một thư có thể mang nhiều nhãn","B"],
+loc:["m","Bộ lọc (filter)","dùng để đặt điều kiện (người gửi, từ khóa…) cho thư mới tự gắn nhãn, gắn sao hoặc lưu trữ","B"],
+luutru:["m","Lưu trữ (Archive)","dùng để cất thư khỏi Hộp thư đến nhưng vẫn tra cứu được về sau","C"],
+snooze:["m","Tạm hoãn (Snooze)","dùng để ẩn thư và hẹn giờ cho nó nổi lại Hộp thư đến như lời nhắc","C"],
+xoa:["m","Xóa thư","dùng để bỏ thư không còn giá trị; thư nằm trong Thùng rác một thời gian rồi mới mất hẳn","C"],
+khoiphuc:["m","Khôi phục từ Thùng rác","dùng để lấy lại thư lỡ xóa khi Thùng rác còn lưu","C"],
+spam:["m","Báo cáo thư rác","dùng để báo thư quảng cáo, thư rác để hệ thống chuyển vào mục Thư rác và chặn thư giống vậy","D"],
+phish:["m","Báo cáo lừa đảo (phishing)","dùng để báo thư giả mạo, đòi mật khẩu hoặc dụ bấm liên kết độc hại","D"],
+chan:["m","Chặn người gửi","dùng để không nhận thêm thư từ một địa chỉ cụ thể","D"],
+huydk:["m","Hủy đăng ký (Unsubscribe)","dùng để ngừng nhận bản tin, thư khuyến mãi từ nơi mình từng đăng ký","D"],
+tim:["m","Tìm kiếm nâng cao","dùng để kết hợp điều kiện (người gửi, tệp đính kèm, khoảng ngày…) tìm thư nhanh","E"],
+fwd:["m","Chuyển tiếp (Forward)","dùng để gửi nguyên thư đã nhận cho người khác cần biết","F"],
+replyall:["m","Trả lời tất cả","dùng để gửi phản hồi tới mọi người trong thư, kể cả người ở Cc","F"],
+cc:["m","Cc (gửi bản sao)","dùng để người liên quan nắm thông tin mà không bắt buộc phải phản hồi","F"],
+bcc:["m","Bcc (đồng gửi ẩn)","dùng để gửi cho nhiều người mà không lộ địa chỉ email của nhau","F"],
+hengio:["m","Hẹn giờ gửi","dùng để soạn sẵn thư rồi đặt giờ cho thư tự gửi đúng thời điểm","G"],
+hoantac:["m","Hoàn tác gửi (Undo send)","dùng để thu hồi thư trong vài giây sau khi bấm Gửi","G"],
+tutra:["m","Trả lời tự động","dùng để tự phản hồi người gửi khi bạn vắng mặt, chưa thể đọc thư","G"],
+chuky:["m","Chữ ký (signature)","dùng để tự chèn họ tên, lớp, liên hệ vào cuối mỗi thư gửi đi","H"],
+drive:["m","Chia sẻ bằng liên kết (Drive)","dùng để gửi tệp quá nặng bằng liên kết thay vì đính kèm trực tiếp","H"],
+lich:["s","Lên lịch đăng bài","dùng để chọn ngày giờ cho bài tự đăng, tiện cho người quản trị trang","a"],
+doituong:["s","Chọn đối tượng xem","dùng để quyết định ai xem được bài: Công khai, Bạn bè, tùy chỉnh hoặc chỉ mình tôi","b"],
+duyetthe:["s","Duyệt thẻ trước khi hiển thị","dùng để xem và đồng ý khi bị gắn thẻ rồi bài mới hiện trên trang cá nhân","b"],
+thebai:["s","Gắn thẻ (tag)","dùng để nhắc tên người có liên quan để họ nhận thông báo","b"],
+banthan:["s","Danh sách bạn thân","dùng để chỉ chia sẻ nội dung cho một nhóm nhỏ người thân thiết","b"],
+nhom:["s","Tạo nhóm (group)","dùng để lập không gian trao đổi riêng cho lớp, CLB; có thể đặt nhóm kín","c"],
+trang:["s","Tạo trang (fanpage)","dùng để lập kênh công khai đại diện cho CLB, nhà trường để mọi người theo dõi","c"],
+kiemduyet:["s","Duyệt bài trong nhóm","dùng để quản trị viên xét duyệt bài thành viên trước khi hiển thị","c"],
+phanquyen:["s","Phân quyền quản trị","dùng để giao quyền quản lý, kiểm duyệt cho người đáng tin","c"],
+thongke:["s","Xem thống kê (Insights)","dùng để xem lượt tiếp cận, tương tác để biết bài nào hiệu quả","d"],
+live:["s","Phát trực tiếp (Livestream)","dùng để truyền hình sự kiện ngay khi đang diễn ra cho mọi người cùng xem, bình luận","a"],
+story:["s","Đăng tin (Story)","dùng để chia sẻ khoảnh khắc tự biến mất sau 24 giờ","a"],
+ghim:["s","Ghim bài viết","dùng để đưa bài quan trọng lên đầu trang hoặc nhóm","a"],
+hashtag:["s","Hashtag (#)","dùng để gắn từ khóa giúp bài dễ tìm và gom theo chủ đề","a"],
+chiase:["s","Chia sẻ lại (Share)","dùng để đăng lại bài của người khác lên trang mình kèm lời nhắn","a"],
+block:["s","Chặn","dùng để cắt hẳn liên lạc: người bị chặn không xem được trang hay nhắn tin cho bạn","e"],
+baocao:["s","Báo cáo (Report)","dùng để gửi nội dung hoặc tài khoản vi phạm cho nền tảng xem xét, xử lý","e"],
+hanche:["s","Hạn chế (Restrict)","dùng để âm thầm giảm phiền: bình luận của họ chỉ họ thấy, tin nhắn vào mục chờ","e"],
+antam:["s","Tạm ẩn / Bỏ theo dõi","dùng để bớt thấy bài của ai đó mà không cần hủy kết bạn","f"],
+tatthongbao:["s","Tắt thông báo","dùng để ngừng bị làm phiền bởi một cuộc trò chuyện hay nhóm mà vẫn ở lại","f"],
+luubai:["s","Lưu bài viết","dùng để cất bài hay vào mục “Đã lưu” để đọc lại sau","f"],
+xt2:["s","Xác thực hai yếu tố (2FA)","dùng để yêu cầu thêm mã xác nhận ngoài mật khẩu khi đăng nhập","g"],
+thietbi:["s","Kiểm tra thiết bị đăng nhập","dùng để xem danh sách thiết bị đang đăng nhập và đăng xuất thiết bị lạ từ xa","g"],
+tukhoa:["s","Ẩn bình luận theo từ khóa","dùng để tự ẩn bình luận chứa từ ngữ thô tục, xúc phạm","h"]
+};
+// S: [chức năng đúng, tình huống] — 100 tình huống, mỗi lượt chọn ngẫu nhiên 20.
+const S=[
+["sao","Cô chủ nhiệm nhắc nộp bài trước 23:59 hôm nay, bạn cần dễ tìm lại thư này."],
+["sao","Thư báo lịch thi rất quan trọng, bạn muốn lọc nhanh bằng mục “Có gắn sao”."],
+["sao","Thư xác nhận đăng ký cuộc thi cần nổi bật giữa hàng chục thư khác."],
+["chuadoc","Bạn lỡ mở thư của thầy nhưng chưa đọc kỹ, muốn thư in đậm lại để nhớ xem sau."],
+["chuadoc","Bạn đọc lướt thư dự án trên đường đi và muốn đánh dấu để tối về đọc lại kỹ."],
+["dadoc","Hộp thư có 30 thư quảng cáo báo chưa đọc, bạn muốn bỏ dấu mà không mở từng thư."],
+["dadoc","Bạn đã xem nội dung thư ở phần xem trước và muốn thư hết in đậm."],
+["nhan","Bạn muốn gom thư học tập, CLB, gia đình vào các nhóm có tên riêng."],
+["nhan","Một thư vừa liên quan môn Tin học vừa liên quan CLB, bạn muốn xếp vào cả hai nhóm chủ đề."],
+["nhan","Bạn muốn tô màu và đặt tên “Dự án nhóm” cho các thư liên quan để nhìn là nhận ra."],
+["loc","Mọi thư từ clb.tinhoc@truong.edu.vn cần tự gắn nhãn “CLB” ngay khi vừa đến."],
+["loc","Thư có từ “học bổng” trong tiêu đề phải tự được gắn sao, không làm thủ công."],
+["loc","Thư tự động của hệ thống lớp học mỗi ngày làm rối hộp thư, bạn muốn chúng tự vào mục lưu trữ."],
+["luutru","Thư xác nhận học bổng đã xử lý xong, bạn muốn Hộp thư đến gọn nhưng vẫn tra cứu được."],
+["luutru","Bạn muốn cất thư dự án đã hoàn thành ra khỏi Hộp thư đến chứ không xóa."],
+["luutru","Hộp thư đến đầy thư cũ đã xử lý, bạn cần dọn gọn nhưng vẫn giữ làm bằng chứng."],
+["snooze","Bạn muốn thư của thầy tạm biến mất và tự nổi lên lúc 19:00 tối mai để nhắc trả lời."],
+["snooze","Thư mời họp tuần sau chưa cần xem ngay, bạn muốn nó tự hiện lại sáng thứ Hai."],
+["snooze","Bạn đang ôn thi, muốn thư góp ý bài tập tạm ẩn đến thứ Bảy rồi tự xuất hiện lại."],
+["xoa","Thư thông báo bảo trì hệ thống tuần trước đã quá hạn, bạn không cần giữ nữa."],
+["xoa","Thư thử nghiệm bạn tự gửi cho mình để test hộp thư không còn cần thiết."],
+["khoiphuc","Bạn lỡ xóa thư nộp hồ sơ hôm qua và cần lấy lại nó."],
+["khoiphuc","Thư của cô giáo bị xóa nhầm hai ngày trước, bạn muốn lấy lại nguyên vẹn."],
+["spam","Một cửa hàng lạ liên tục gửi thư quảng cáo vay tiền nhanh dù bạn chưa từng liên hệ."],
+["spam","Thư quảng cáo cờ bạc lọt vào Hộp thư đến, bạn muốn hệ thống chuyển các thư giống vậy vào Thư rác."],
+["spam","Người lạ gửi thư tuyển cộng tác viên “kiếm tiền dễ dàng” hằng ngày."],
+["phish","Thư giả danh ngân hàng báo “tài khoản bị khóa” và bắt nhập mật khẩu qua liên kết."],
+["phish","Thư tự xưng nhà trường dọa “nộp phí trong 10 phút” kèm liên kết lạ để nhập thông tin cá nhân."],
+["phish","Thư báo trúng iPhone yêu cầu nhấp liên kết và nhập mật khẩu email để nhận quà."],
+["chan","Bạn muốn không bao giờ nhận thêm thư từ đúng một địa chỉ email đã quấy rối mình."],
+["chan","Một địa chỉ cụ thể cứ gửi thư chọc ghẹo dù bạn đã xóa nhiều lần, bạn muốn ngừng nhận thư từ họ."],
+["huydk","Bạn từng đăng ký bản tin của một trang bán hàng, nay ngày nào cũng nhận thư và muốn ngừng nhận."],
+["huydk","Cuối thư khuyến mãi của shop quen có liên kết ngừng nhận, bạn muốn dùng vì mình từng đăng ký ở đó."],
+["tim","Bạn cần tìm file bài tập cô Lan gửi hồi tháng 11, chỉ nhớ thư có đính kèm."],
+["tim","Bạn muốn liệt kê mọi thư của thầy Minh trong tháng này có tệp đính kèm."],
+["tim","Bạn cần thư từ trường gửi trong khoảng ngày 1 đến 15/10 có chứa từ “lịch thi”."],
+["fwd","Bạn muốn gửi nguyên thư thông báo của cô cho một bạn vắng học."],
+["fwd","Thầy gửi lịch tập văn nghệ cho bạn, bạn cần gửi lại nguyên văn cho lớp trưởng."],
+["replyall","Cô gửi thông báo cho cả nhóm và bạn cần phản hồi để mọi thành viên đều thấy."],
+["replyall","Thư họp nhóm có 6 người nhận, bạn xác nhận tham gia và muốn cả 6 người nhận được phản hồi."],
+["cc","Bạn gửi bài cho thầy và muốn cô chủ nhiệm nắm thông tin nhưng không cần trả lời."],
+["cc","Bạn gửi đơn xin nghỉ cho thầy và muốn phụ huynh cũng biết nội dung, không cần phản hồi."],
+["bcc","Bạn gửi thông báo họp lớp cho 40 bạn và không muốn địa chỉ email của các bạn lộ cho nhau."],
+["bcc","Bạn gửi lời mời sự kiện cho nhiều người ở các lớp khác nhau và cần giữ kín danh sách người nhận."],
+["hengio","Bạn soạn thư chúc mừng cô lúc 22:00 nhưng muốn thư tới đúng 7:00 sáng mai."],
+["hengio","Bạn soạn xong thư nộp bài lúc nửa đêm, muốn nó tự gửi vào giờ hành chính."],
+["hoantac","Vừa bấm Gửi xong bạn phát hiện đính kèm nhầm file, cần kịp thu hồi trong vài giây."],
+["hoantac","Bạn vừa lỡ gửi thư cho nhầm người và muốn hủy gửi ngay lập tức."],
+["tutra","Bạn đi dã ngoại 3 ngày không có mạng, ai gửi thư tới cũng cần nhận được thông báo vắng mặt."],
+["chuky","Bạn muốn mọi thư gửi đi tự kèm họ tên, lớp và số điện thoại ở cuối thư."],
+["drive","Video thuyết trình nặng 80 MB vượt giới hạn đính kèm, bạn muốn chia sẻ bằng liên kết."],
+["lich","Bạn soạn bài tuyển thành viên CLB lúc 22:30 nhưng muốn nó tự đăng lúc 7:00 sáng mai."],
+["lich","Bạn là quản trị viên trang và muốn xếp trước bài cho cả tuần, mỗi bài một giờ riêng."],
+["doituong","Bạn đăng ảnh picnic và chỉ muốn bạn cùng lớp xem, người lạ thì không."],
+["doituong","Bạn muốn một bài viết chỉ hiện với “Bạn bè” chứ không để Công khai."],
+["doituong","Trước khi đăng ảnh gia đình, bạn muốn chọn ai được xem: mọi người, bạn bè hay chỉ mình tôi."],
+["duyetthe","Bạn không muốn bài người khác gắn thẻ mình tự hiện lên trang cá nhân khi chưa được đồng ý."],
+["duyetthe","Có bạn hay gắn thẻ bạn vào ảnh xấu, bạn muốn xem và quyết định trước khi ảnh hiện trên trang mình."],
+["thebai","Bạn đăng ảnh nhóm và muốn các bạn có mặt trong ảnh nhận được thông báo."],
+["thebai","Bạn muốn nhắc tên thầy Minh trong bài cảm ơn để thầy nhận thông báo vào xem."],
+["nhom","Lớp 11A1 cần nơi riêng để trao đổi bài, chia sẻ tài liệu; người ngoài lớp không được vào."],
+["nhom","Bạn muốn lập không gian trao đổi cho CLB ở chế độ nhóm kín, chỉ thành viên mới xem được bài."],
+["nhom","Nhóm làm dự án muốn có chỗ thảo luận riêng, chỉ người được mời mới tham gia."],
+["trang","CLB Tin học cần một địa chỉ đại diện công khai để mọi người theo dõi, thay cho tài khoản cá nhân."],
+["trang","Nhà trường muốn có kênh chính thức đăng thông báo cho mọi người theo dõi, không dùng tài khoản cá nhân."],
+["kiemduyet","Bạn quản trị nhóm lớp và muốn mọi bài của thành viên phải được duyệt trước khi hiển thị."],
+["kiemduyet","Nhóm hay bị đăng quảng cáo lạ, bạn muốn bài mới phải chờ quản trị viên xét duyệt."],
+["phanquyen","Nhóm có 300 thành viên, bạn muốn giao cho hai bạn đáng tin cùng duyệt bài và xóa bình luận xấu."],
+["phanquyen","Bạn sắp thi và muốn nhờ lớp phó học tập thay mình quản lý nhóm lớp."],
+["thongke","Bạn muốn biết bài của fanpage CLB tuần qua có bao nhiêu lượt tiếp cận, tương tác."],
+["thongke","Bạn cần so sánh bài nào của trang được xem nhiều nhất để chọn giờ đăng hợp lý."],
+["thongke","Thầy hỏi bài truyền thông của CLB hiệu quả ra sao, bạn cần số liệu cụ thể."],
+["live","Lễ khai giảng diễn ra ngay lúc này, bạn muốn bạn bè xem và bình luận cùng thời điểm."],
+["live","CLB tổ chức giao lưu và muốn người không đến được vẫn theo dõi trực tiếp."],
+["story","Bạn muốn chia sẻ khoảnh khắc vui trong ngày và để nó tự biến mất sau 24 giờ."],
+["story","Bạn muốn đăng ảnh tạm thời, không muốn nó nằm lâu trên trang cá nhân."],
+["banthan","Bạn muốn chỉ chia sẻ nội dung đời tư với vài người thân thiết."],
+["banthan","Bạn muốn lập danh sách 5 người bạn thân để chia sẻ riêng những nội dung đời tư."],
+["block","Một tài khoản nhắn đe dọa nhiều lần, bạn muốn họ không xem được trang và không nhắn được nữa."],
+["block","Người lạ liên tục nhắn tin làm phiền dù bạn đã từ chối, bạn muốn cắt hẳn liên lạc."],
+["baocao","Bạn thấy một bài bôi nhọ, lan truyền thông tin sai và muốn nền tảng xem xét gỡ bài."],
+["baocao","Trang giả mạo tên trường lừa mọi người chuyển tiền, bạn muốn báo để nền tảng xử lý."],
+["hanche","Một bạn hay bình luận khó chịu nhưng bạn không muốn làm căng, chỉ muốn bình luận của họ chỉ họ thấy."],
+["hanche","Bạn muốn tin nhắn của một người hay làm phiền vào mục chờ mà người đó không biết."],
+["antam","Một người bạn đăng quá nhiều bài về game, bạn muốn bớt thấy mà vẫn là bạn bè."],
+["antam","Bạn muốn tạm không thấy bài của một trang trong 30 ngày rồi tự trở lại bình thường."],
+["tatthongbao","Nhóm lớp có hàng trăm tin nhắn mỗi đêm, bạn muốn ở lại nhóm nhưng không bị thông báo làm phiền."],
+["tatthongbao","Bạn muốn một cuộc trò chuyện ngừng rung chuông trong giờ học mà không phải rời đi."],
+["luubai","Bạn thấy bài hướng dẫn hay và muốn cất vào mục “Đã lưu” để đọc sau."],
+["luubai","Bạn muốn gom bài hay về nơi riêng để xem lại, không cần đăng lên đâu."],
+["ghim","Bài nội quy của nhóm cần luôn nằm trên cùng để thành viên mới thấy ngay."],
+["ghim","Bài thông báo lịch thi quan trọng cần nằm ở đầu trang fanpage suốt tuần."],
+["hashtag","Bạn muốn bài về cuộc thi Tin học dễ được tìm kiếm và gom theo cùng chủ đề."],
+["hashtag","CLB muốn mọi bài về sự kiện dùng chung một từ khóa bắt đầu bằng dấu # để người xem lọc."],
+["xt2","Bạn muốn tài khoản vẫn an toàn dù người khác biết mật khẩu, nhờ thêm mã xác nhận khi đăng nhập."],
+["xt2","Bạn nghi ngờ lộ mật khẩu và muốn đăng nhập phải nhập thêm mã gửi về điện thoại."],
+["thietbi","Bạn thấy thông báo đăng nhập từ thiết bị lạ và muốn xem danh sách thiết bị rồi đăng xuất nó."],
+["thietbi","Bạn từng đăng nhập ở máy tính ngoài tiệm net và muốn đăng xuất khỏi mọi nơi từ xa."],
+["tukhoa","Bạn muốn bình luận có từ ngữ thô tục dưới bài của mình tự động bị ẩn."],
+["chiase","Bạn muốn đăng lại bài thông báo của trang trường lên trang mình kèm vài lời nhắn."]
+];
+const N=20,PT=5;
+const $=s=>document.querySelector(s);
+const sh=a=>{a=[...a];for(let j=a.length-1;j;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
+let Qs,i,score,streak,best,ok,done;
+function build([c,t]){const f=F[c];return{c,t,k:f[0],o:sh([c,...sh(Object.keys(F).filter(x=>F[x][0]==f[0]&&F[x][3]!=f[3])).slice(0,3)])}}
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.hidden=e.id!==id);window.scrollTo(0,0)}
+function start(){Qs=sh(S).slice(0,N).map(build);i=score=streak=best=ok=0;show('game');load()}
+function load(){
+ const q=Qs[i],m=q.k=='m';done=false;
+ $('#n').textContent=i+1;$('#sc').textContent=score;$('#st').textContent=streak;
+ $('#bar').style.width=i*100/N+'%';
+ $('#tag').textContent=m?'📧 THƯ ĐIỆN TỬ':'📱 MẠNG XÃ HỘI';
+ $('#card').innerHTML=`<div class="hd"><span class="av" style="background:hsl(${m?215:330} 75% 52%)">${m?'✉️':'💬'}</span><div><div class="w2">${m?'Hộp thư của bạn':'Tài khoản mạng xã hội'}</div><small>Tình huống ${i+1}/${N}</small></div></div><p class="sit">${q.t}</p>`;
+ $('#q').textContent=m?'Bạn nên dùng chức năng nào?':'Chức năng nào phù hợp nhất?';
+ const box=$('#opts');box.innerHTML='';
+ q.o.forEach((key,x)=>{const b=document.createElement('button');b.className='opt';b.dataset.k=key;b.innerHTML=`<i>${'ABCD'[x]}</i><span>${F[key][1]}</span>`;b.onclick=()=>pick(b,key);box.append(b)});
+ $('#fb').hidden=true;
+ const p=$('#play');p.style.animation='none';p.offsetWidth;p.style.animation='pp .3s';
+}
+function pick(b,key){
+ if(done)return;done=true;
+ const q=Qs[i],c=key==q.c,a=F[q.c];
+ document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k==q.c)x.classList.add('good')});
+ if(c){ok++;streak++;best=Math.max(best,streak);score+=PT}else{streak=0;b.classList.add('bad')}
+ $('#sc').textContent=score;$('#st').textContent=streak;
+ const f=$('#fb');f.className='fb '+(c?'ok':'no');f.hidden=false;
+ $('#ft').textContent=c?`Chuẩn luôn! +${PT} điểm`+(streak>1?` · chuỗi đúng ${streak} 🔥`:''):'Oops, chưa đúng rồi 😅';
+ $('#fe').innerHTML=(c?'':'Đáp án đúng: ')+`<b>${a[1]}</b> ${a[2]}.`+(c?'':` Còn “${F[key][1]}” ${F[key][2]}, nên chưa hợp với tình huống này.`);
+ $('#next').textContent=i==N-1?'Xem kết quả 🏆':'Câu tiếp theo →';
+ f.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function next(){++i<N?load():end()}
+function end(){
+ const r=ok>=18?['👑','Bậc thầy Inbox','Hộp thư sạch, MXH an toàn – đỉnh của chóp!']:ok>=14?['😎','Chiến thần công nghệ','Chỉ còn vài chi tiết nhỏ là max level!']:ok>=10?['🙂','Dân chơi hệ cơ bản','Đọc lại phần giải thích rồi quẩy tiếp nhé!']:['🌱','Tân binh Inbox','Chưa sao đâu, chơi lại là lên trình liền!'];
+ $('#re').textContent=r[0];$('#rt').textContent=r[1];$('#rs').textContent=r[2];
+ $('#e1').textContent=score+'/100';$('#e2').textContent=ok+'/'+N;$('#e3').textContent='x'+best;
+ show('end');
+}
+$('#go').onclick=start;$('#again').onclick=start;$('#next').onclick=next;
+</script>
+</body>
+</html>
